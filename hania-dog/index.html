@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="icon.svg" />
   <link rel="apple-touch-icon" href="icon.svg" />
-  <link rel="stylesheet" href="style.css?v=20260705c" />
+  <link rel="stylesheet" href="style.css?v=20260706a" />
 </head>
 <body>
   <canvas id="scene"></canvas>
@@ -20,10 +20,10 @@
   <main id="hud">
     <header class="topbar">
       <a class="icon-btn home-btn" href="../" title="Back to all games" aria-label="Back to all games">⌂</a>
-      <div class="pet-title">
+      <button id="renameBtn" class="pet-title" type="button" title="Name the dog" aria-label="Name the dog">
         <strong id="petName">Luna</strong>
         <span id="moodText">ready to play</span>
-      </div>
+      </button>
       <button id="langBtn" class="icon-btn text-btn" type="button" title="Change language">PL</button>
       <button id="settingsBtn" class="icon-btn" type="button" title="Parent settings" aria-label="Parent settings">⚙</button>
     </header>
@@ -94,7 +94,23 @@
     </form>
   </dialog>
 
+  <dialog id="nameDialog" class="settings-dialog name-dialog">
+    <form method="dialog">
+      <div class="dialog-head">
+        <h2 id="nameDialogTitle">Name your dog</h2>
+        <button class="icon-btn" value="close" aria-label="Close">×</button>
+      </div>
+      <label class="field">
+        <span id="quickDogNameLabel">Dog name</span>
+        <input id="quickDogNameInput" maxlength="18" autocomplete="off" />
+      </label>
+      <div class="dialog-actions">
+        <button id="saveNameBtn" class="soft-btn primary" value="save">Save</button>
+      </div>
+    </form>
+  </dialog>
+
   <script src="vendor/three.min.js"></script>
-  <script src="src/game.js?v=20260705c"></script>
+  <script src="src/game.js?v=20260706a"></script>
 </body>
 </html>

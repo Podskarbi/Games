@@ -19,6 +19,7 @@
       build: "Build",
       settings: "Parent AI setup",
       dogName: "Dog name",
+      nameDialog: "Name your dog",
       endpoint: "AI story endpoint",
       help: "Optional. The game sends only pet-game state to your own Claude Haiku proxy. Leave empty for offline surprises.",
       reset: "Reset game",
@@ -35,7 +36,7 @@
         cozy: "feeling cozy"
       },
       lines: {
-        hello: "Tap Luna, place a cozy bed, or throw the ball across the sunny room.",
+        hello: "Tap {name}, place a cozy bed, or throw the ball across the sunny room.",
         pet: "{name} leans into the cuddle and does a tiny happy dance.",
         feed: "{name} crunches happily, then checks the bowl for one last magical crumb.",
         play: "{name} chases the tennis ball, skids on the rug, and brings it back proudly.",
@@ -62,6 +63,7 @@
       build: "Buduj",
       settings: "Ustawienia AI",
       dogName: "Imię pieska",
+      nameDialog: "Nazwij pieska",
       endpoint: "Adres AI",
       help: "Opcjonalnie. Gra wysyła tylko stan zabawy do Twojego proxy Claude Haiku. Puste pole oznacza niespodzianki offline.",
       reset: "Reset gry",
@@ -78,7 +80,7 @@
         cozy: "czuje się przytulnie"
       },
       lines: {
-        hello: "Dotknij Lunę, postaw miękkie legowisko albo rzuć piłkę po słonecznym pokoju.",
+        hello: "Dotknij {name}, postaw miękkie legowisko albo rzuć piłkę po słonecznym pokoju.",
         pet: "{name} wtula się w głaskanie i robi mały taniec szczęścia.",
         feed: "{name} chrupie radośnie, a potem szuka w misce ostatniego magicznego okruszka.",
         play: "{name} goni piłkę, ślizga się na dywanie i wraca bardzo dumna.",
@@ -754,6 +756,7 @@
   }
 
   function setupUi() {
+    $("renameBtn").addEventListener("click", openNameDialog);
     $("settingsBtn").addEventListener("click", openSettings);
     $("langBtn").addEventListener("click", () => {
       lang = lang === "pl" ? "en" : "pl";
@@ -769,8 +772,9 @@
     document.querySelectorAll(".build-choice").forEach((btn) => {
       btn.addEventListener("click", () => addBuiltItem(btn.dataset.build, true));
     });
+    $("saveNameBtn").addEventListener("click", () => updatePetName($("quickDogNameInput").value, true));
     $("saveSettingsBtn").addEventListener("click", () => {
-      state.petName = ($("dogNameInput").value || "Luna").trim().slice(0, 18) || "Luna";
+      updatePetName($("dogNameInput").value, false);
       endpoint = $("endpointInput").value.trim();
       localStorage.setItem(AI_KEY, endpoint);
       saveState(true);
@@ -783,11 +787,26 @@
     applyLanguage();
   }
 
+  function cleanPetName(value) {
+    return (value || "Luna").trim().replace(/\s+/g, " ").slice(0, 18) || "Luna";
+  }
+
+  function updatePetName(value, refreshMoment) {
+    state.petName = cleanPetName(value);
+    $("dogNameInput").value = state.petName;
+    $("quickDogNameInput").value = state.petName;
+    saveState(true);
+    applyLanguage();
+    if (refreshMoment) setMoment("hello", true);
+  }
+
   function applyLanguage() {
     const t = copy[lang];
     document.documentElement.lang = lang;
     $("langBtn").textContent = lang === "pl" ? "EN" : "PL";
     $("petName").textContent = state.petName;
+    $("renameBtn").title = t.nameDialog;
+    $("renameBtn").setAttribute("aria-label", t.nameDialog);
     $("happyLabel").textContent = t.happy;
     $("foodLabel").textContent = t.food;
     $("energyLabel").textContent = t.energy;
@@ -799,11 +818,23 @@
     $("buildAction").textContent = t.build;
     $("settingsTitle").textContent = t.settings;
     $("dogNameLabel").textContent = t.dogName;
+    $("nameDialogTitle").textContent = t.nameDialog;
+    $("quickDogNameLabel").textContent = t.dogName;
     $("endpointLabel").textContent = t.endpoint;
     $("endpointHelp").textContent = t.help;
     $("resetBtn").textContent = t.reset;
     $("saveSettingsBtn").textContent = t.save;
+    $("saveNameBtn").textContent = t.save;
     updateMoodText();
+  }
+
+  function openNameDialog() {
+    $("quickDogNameInput").value = state.petName;
+    $("nameDialog").showModal();
+    setTimeout(() => {
+      $("quickDogNameInput").focus();
+      $("quickDogNameInput").select();
+    }, 0);
   }
 
   function openSettings() {
@@ -877,8 +908,19 @@
     moveTo(dog.position.x, dog.position.z, "brush", 0.22);
   }
 
+  function bedSleepSpot() {
+    return { x: anchors.bed[0] - 0.15, z: anchors.bed[2] };
+  }
+
+  function bedApproachSpot() {
+    return { x: anchors.bed[0] + 0.8, z: anchors.bed[2] + 0.48 };
+  }
+
   function startItemUse(name) {
-    if (name === "bed") moveTo(anchors.bed[0] + 0.2, anchors.bed[2], "sleep", 0.16);
+    if (name === "bed") {
+      const spot = bedApproachSpot();
+      moveTo(spot.x, spot.z, "sleep", 0.32);
+    }
     if (name === "toybox") moveTo(anchors.toybox[0] - 0.7, anchors.toybox[2] + 0.15, "toybox", 0.18);
     if (name === "house") moveTo(anchors.house[0] + 0.75, anchors.house[2] - 0.1, "house", 0.18);
     if (name === "tunnel") moveTo(anchors.tunnel[0] - 1.0, anchors.tunnel[2], "tunnel", 0.18);
@@ -901,8 +943,11 @@
       dogReact("brush", 3.2);
     }
     if (next === "sleep") {
-      dogReact("sleep", 4.2);
-      dog.rotation.y = -Math.PI / 2;
+      const spot = bedSleepSpot();
+      dog.position.x = spot.x;
+      dog.position.z = spot.z;
+      dogReact("sleep", 8.5);
+      dog.rotation.y = Math.PI;
       state.stats.energy = clamp(state.stats.energy + 12, 0, 100);
       updateStats();
     }
@@ -1096,7 +1141,7 @@
         const speed = action === "play" || action === "zoom" ? 2.85 : 1.7;
         dog.position.x += (dx / dist) * speed * dt;
         dog.position.z += (dz / dist) * speed * dt;
-        dog.rotation.y = Math.atan2(dx, dz) - Math.PI / 2;
+        dog.rotation.y = Math.atan2(dz, -dx);
       } else {
         if (action === "eat") dog.rotation.y = Math.PI;
         if (activeSequence) beginSequence(activeSequence.next);
@@ -1113,13 +1158,18 @@
     const eating = action === "eat";
     const wag = action === "happy" || action === "play" || action === "walk" || action === "brush" ? 1.3 : sleeping ? 0.16 : 0.55;
     const breath = Math.sin(t * (sleeping ? 1.15 : 2.2));
-    dog.position.y = sleeping ? 0.48 + breath * 0.012 : Math.sin(t * 4.2) * 0.018;
-    body.scale.set(1.52 + breath * 0.015, (sleeping ? 0.72 : 0.78) + breath * 0.024, 0.86 + breath * 0.012);
-    head.rotation.z = sleeping ? -0.35 : sniffing ? Math.sin(t * 7) * 0.1 : Math.sin(t * 1.7) * 0.035;
-    head.rotation.y = eating ? -0.42 + Math.sin(t * 13) * 0.08 : sniffing ? -0.18 + Math.sin(t * 9) * 0.09 : Math.sin(t * 1.3) * 0.05;
+    dog.position.y = sleeping ? 0.16 + breath * 0.01 : Math.sin(t * 4.2) * 0.018;
+    body.scale.set(
+      (sleeping ? 1.36 : 1.52) + breath * 0.015,
+      (sleeping ? 0.7 : 0.78) + breath * 0.024,
+      (sleeping ? 0.96 : 0.86) + breath * 0.012
+    );
+    body.rotation.z = sleeping ? -0.12 + breath * 0.02 : body.rotation.z * 0.86;
+    head.rotation.z = sleeping ? -0.52 + breath * 0.025 : sniffing ? Math.sin(t * 7) * 0.1 : Math.sin(t * 1.7) * 0.035;
+    head.rotation.y = sleeping ? 0.72 + breath * 0.03 : eating ? -0.42 + Math.sin(t * 13) * 0.08 : sniffing ? -0.18 + Math.sin(t * 9) * 0.09 : Math.sin(t * 1.3) * 0.05;
     head.position.y = 1.45;
     tail.rotation.y = Math.sin(t * 9.5) * 0.62 * wag;
-    tail.rotation.z = (sleeping ? 0.35 : 0.85) + Math.sin(t * 7) * 0.18 * wag;
+    tail.rotation.z = (sleeping ? 1.35 : 0.85) + Math.sin(t * 7) * 0.18 * wag;
     leftEar.rotation.z = -0.18 + (sleeping ? 0.16 : 0) + Math.sin(t * 3) * 0.035;
     rightEar.rotation.z = 0.18 - (sleeping ? 0.16 : 0) - Math.sin(t * 3) * 0.035;
 
@@ -1130,15 +1180,17 @@
     backLegs[0].rotation.z = -stride;
     backLegs[1].rotation.z = stride;
     frontLegs.forEach((leg, i) => {
-      leg.rotation.x = sleeping ? 0.72 + i * 0.12 : sniffing ? 0.18 : 0;
+      leg.rotation.x = sleeping ? 1.0 + i * 0.12 : sniffing ? 0.18 : 0;
+      leg.rotation.z += sleeping ? (i ? -0.32 : 0.32) : 0;
     });
     backLegs.forEach((leg, i) => {
-      leg.rotation.x = sleeping ? -0.62 - i * 0.1 : 0;
+      leg.rotation.x = sleeping ? -0.9 - i * 0.1 : 0;
+      leg.rotation.z += sleeping ? (i ? 0.28 : -0.28) : 0;
     });
 
-    dog.rotation.x = sleeping ? Math.PI / 2 : dog.rotation.x * 0.85;
+    dog.rotation.x *= 0.85;
     if (action === "happy") dog.rotation.z = Math.sin(t * 10) * 0.025;
-    else if (sleeping) dog.rotation.z = 0;
+    else if (sleeping) dog.rotation.z = -0.08 + breath * 0.015;
     else dog.rotation.z *= 0.9;
 
     if (targetSpot.material.opacity > 0) targetSpot.material.opacity = Math.max(0, targetSpot.material.opacity - dt * 0.8);
