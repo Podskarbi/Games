@@ -9,6 +9,9 @@ A home for the games Hania and Wojtek build — all in one place, hosted free on
 | Game | Folder | Link |
 |------|--------|------|
 | 🐾 Animal Rescue Adventure | [`animal-rescue/`](animal-rescue/) | https://podskarbi.github.io/Games/animal-rescue/ |
+| 🛹 Helmet Heroes — Skate Park | [`helmet-heroes/`](helmet-heroes/) | https://podskarbi.github.io/Games/helmet-heroes/ |
+| 🏙️ New City — Build a Town | [`new-city/`](new-city/) | https://podskarbi.github.io/Games/new-city/ |
+| 🐶 Hania's Dog House | [`hania-dog/`](hania-dog/) | https://podskarbi.github.io/Games/hania-dog/ |
 
 ## Adding a new game later
 

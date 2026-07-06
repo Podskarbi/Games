@@ -95,6 +95,12 @@
       <p>Smash old houses, build new ones and decorate a voxel city of idols!</p>
     </a>
 
+    <a class="game-card" href="hania-dog/">
+      <img src="hania-dog/icon.svg" alt="Hania's Dog House dog icon" />
+      <h2>Hania's Dog House</h2>
+      <p>Care for Luna, build her cozy things and enjoy tiny AI story surprises!</p>
+    </a>
+
     <div class="game-card soon">
       <span class="big">✨</span>
       <h2>More coming soon</h2>
@@ -129,6 +135,8 @@
           helmetSub: "Time your tricks and skate safe to win the high score!",
           cityTitle: "New City — Build a Town",
           citySub: "Smash old houses, build new ones and decorate a voxel city of idols!",
+          dogTitle: "Hania's Dog House",
+          dogSub: "Care for Luna, build her cozy things and enjoy tiny AI story surprises!",
           soonTitle: "More coming soon",
           soonSub: "A new game will appear here.",
           howTitle: "📲 Put a game on your iPad",
@@ -152,6 +160,8 @@
           helmetSub: "Wyliczaj tricki, jeździj bezpiecznie i pobij rekord!",
           cityTitle: "Nowe Miasto — Zbuduj Miasteczko",
           citySub: "Burz stare domy, buduj nowe i dekoruj voxelowe miasto idoli!",
+          dogTitle: "Domek Pieska Hani",
+          dogSub: "Opiekuj się Luną, buduj przytulne rzeczy i odkrywaj małe niespodzianki AI!",
           soonTitle: "Więcej wkrótce",
           soonSub: "Nowa gra pojawi się tutaj.",
           howTitle: "📲 Dodaj grę na iPada",
@@ -182,7 +192,8 @@
         setCard(cards[0], c.animalTitle, c.animalSub);
         setCard(cards[1], c.helmetTitle, c.helmetSub);
         setCard(cards[2], c.cityTitle, c.citySub);
-        setCard(cards[3], c.soonTitle, c.soonSub);
+        setCard(cards[3], c.dogTitle, c.dogSub);
+        setCard(cards[4], c.soonTitle, c.soonSub);
         set(".howto h2", c.howTitle);
         set(".howto .lead", c.lead);
         document.querySelectorAll(".howto li").forEach((li, i) => { li.innerHTML = c.steps[i]; });

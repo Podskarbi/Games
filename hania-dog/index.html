@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Hania's Dog" />
+  <meta name="theme-color" content="#6cc7ff" />
+  <meta name="description" content="A cozy 3D virtual dog game for Hania: feed, play, pet, build, and enjoy AI-powered surprises." />
+  <title>Hania's Dog House</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="stylesheet" href="style.css?v=20260705c" />
+</head>
+<body>
+  <canvas id="scene"></canvas>
+
+  <main id="hud">
+    <header class="topbar">
+      <a class="icon-btn home-btn" href="../" title="Back to all games" aria-label="Back to all games">⌂</a>
+      <div class="pet-title">
+        <strong id="petName">Luna</strong>
+        <span id="moodText">ready to play</span>
+      </div>
+      <button id="langBtn" class="icon-btn text-btn" type="button" title="Change language">PL</button>
+      <button id="settingsBtn" class="icon-btn" type="button" title="Parent settings" aria-label="Parent settings">⚙</button>
+    </header>
+
+    <section class="status-panel" aria-label="Dog needs">
+      <div class="meter" style="--c:#ff6b98">
+        <span id="happyValue">95</span>
+        <label id="happyLabel">Happy</label>
+      </div>
+      <div class="meter" style="--c:#ffb33f">
+        <span id="foodValue">82</span>
+        <label id="foodLabel">Food</label>
+      </div>
+      <div class="meter" style="--c:#52b7ff">
+        <span id="energyValue">78</span>
+        <label id="energyLabel">Energy</label>
+      </div>
+      <div class="meter" style="--c:#62d98b">
+        <span id="cleanValue">90</span>
+        <label id="cleanLabel">Clean</label>
+      </div>
+    </section>
+
+    <section id="momentCard" class="moment-card">
+      <div class="moment-head">
+        <span id="momentTag">A tiny idea</span>
+        <span id="aiBadge">story</span>
+      </div>
+      <p id="momentText">Tap Luna, place a cozy bed, or throw the ball across the sunny room.</p>
+    </section>
+
+    <section id="buildTray" class="build-tray hidden" aria-label="Build items">
+      <button class="build-choice" data-build="bed" type="button"><span>🛏</span><strong>Bed</strong></button>
+      <button class="build-choice" data-build="bowl" type="button"><span>🥣</span><strong>Bowl</strong></button>
+      <button class="build-choice" data-build="toybox" type="button"><span>🧺</span><strong>Toys</strong></button>
+      <button class="build-choice" data-build="house" type="button"><span>🏠</span><strong>House</strong></button>
+      <button class="build-choice" data-build="tunnel" type="button"><span>🌀</span><strong>Tunnel</strong></button>
+    </section>
+
+    <nav class="action-bar" aria-label="Dog actions">
+      <button class="action-btn" data-action="pet" type="button"><span>🤲</span><strong id="petAction">Pet</strong></button>
+      <button class="action-btn" data-action="feed" type="button"><span>🍗</span><strong id="feedAction">Feed</strong></button>
+      <button class="action-btn" data-action="play" type="button"><span>🎾</span><strong id="playAction">Play</strong></button>
+      <button class="action-btn" data-action="brush" type="button"><span>🧼</span><strong id="brushAction">Brush</strong></button>
+      <button id="buildBtn" class="action-btn" type="button"><span>🔨</span><strong id="buildAction">Build</strong></button>
+    </nav>
+  </main>
+
+  <dialog id="settingsDialog" class="settings-dialog">
+    <form method="dialog">
+      <div class="dialog-head">
+        <h2 id="settingsTitle">Parent AI setup</h2>
+        <button class="icon-btn" value="close" aria-label="Close">×</button>
+      </div>
+      <label class="field">
+        <span id="dogNameLabel">Dog name</span>
+        <input id="dogNameInput" maxlength="18" autocomplete="off" />
+      </label>
+      <label class="field">
+        <span id="endpointLabel">AI story endpoint</span>
+        <input id="endpointInput" inputmode="url" placeholder="https://your-worker.example.com" autocomplete="off" />
+      </label>
+      <p id="endpointHelp" class="small-note">Optional. The game sends only pet-game state to your own Claude Haiku proxy. Leave empty for offline surprises.</p>
+      <div class="dialog-actions">
+        <button id="resetBtn" class="soft-btn danger" type="button">Reset game</button>
+        <button id="saveSettingsBtn" class="soft-btn primary" value="save">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="src/game.js?v=20260705c"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "Hania's Dog House",
+  "short_name": "Hania's Dog",
+  "description": "A cozy 3D virtual dog game for Hania.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#bfefff",
+  "theme_color": "#6cc7ff",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
